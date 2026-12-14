@@ -1,0 +1,18 @@
+[
+    {"id":1, "title": "Complete the coursework", "description": "Build a personal task manager application", "status": "in progress", "priority": "high", "dueDate": "2027-01-06"},
+    {"id":2, "title": "Go to the gym", "description": "Do the workout sets in your gym regime ", "status": "todo", "priority": "high", "dueDate": "2027-01-06"},
+    {"id":3, "title": "Touch grass", "description": "Go out for a walk in the sun", "status": "done", "priority": "low", "dueDate": "2026-12-15"},
+    {"id":4, "title": "Grocery shopping", "description": "Buy eggs,milk and rice", "status": "done", "priority": "low", "dueDate": "2026-12-14"},
+    {"id":5, "title": "Revise lectures", "description": "Revisit the college lecture of the day", "status": "in progress", "priority": "medium", "dueDate": "2027-01-12"},
+    {"id":6, "title": "Practice Python", "description": "Complete an online python exercise", "status": "in progress", "priority": "high", "dueDate": "2027-01-15"},
+    {"id":7, "title": "Reply to client emails", "description": "Follow up on pending documents", "status": "in progress", "priority": "high", "dueDate": "2027-01-06"},
+    {"id":8, "title": "Hangout", "description": "Go to spend time with your friends", "status": "done", "priority": "medium", "dueDate": "2027-01-19"},
+    {"id":9, "title": "Cook a simple dish", "description": "Cook a dish by following a youtube recipe", "status": "todo", "priority": "low", "dueDate": "2027-05-06"},
+    {"id":10, "title": "Meditate", "description": "Meditate for 15 minutes", "status": "done", "priority": "low", "dueDate": "2027-06-06"},
+    {"id":11, "title": "Read a book", "description": "Read at least 30 pages of a book", "status": "todo", "priority": "low", "dueDate": "2027-06-06"},
+    {"id":12, "title": "Apply for a job", "description": "Fill out a job application", "status": "todo", "priority": "high", "dueDate": "2027-07-06"},
+    {"id":13, "title": "Vehicle service", "description": "Go to the service center", "status": "in progress", "priority": "medium", "dueDate": "2027-08-06"},
+    {"id":14, "title": "Finance", "description": "Calculate your yearly income and expense", "status": "todo", "priority": "high", "dueDate": "2027-08-06"},
+    {"id":15, "title": "Submit coursework", "description": "Upload the zipfile to blackboard before 1:00 PM", "status": "todo", "priority": "high", "dueDate": "2027-01-07"}
+
+]
