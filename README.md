@@ -78,7 +78,7 @@ export default defineConfig([
 
 **Purpose:** setup guidance, deployment debugging, and code for selected complex parts.
 
-**Estimated influence:** ~30% of submitted code (update at the end)
+**Estimated influence:** ~X% of submitted code
 
 | Date        | File / Task                   | What Claude did                                                                     | What I did                                        |
 | ----------- | ----------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------- |
