@@ -84,3 +84,4 @@ export default defineConfig([
 | ----------- | ----------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------- |
 | 14 Dec 2026 | Project setup, GitHub Pages   | Gave setup steps; helped debug the gh-pages error and a wrong-folder git/npm mix-up | Ran every command, fixed the folder structure     |
 | 14 Dec 2026 | `src/services/taskService.ts` | Wrote the full service layer                                                        | Retyped it, studied it, can explain each function |
+| 20 Dec 2026 | `src/hooks/useTasks.ts`       | Wrote the hook (loading, error, tasks state)                                        | Typed it myself, can explain try/catch/finally    |
