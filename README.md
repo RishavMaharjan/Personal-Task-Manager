@@ -99,3 +99,7 @@ export default defineConfig([
 | 27 Dec 2026 | `src/index.css` | Wrote the styling and responsive layout | Pasted it in, checked pages at 375px and 1280px |
 
 | 27 Dec 2026 | `vite.config.ts`, `setupTests.ts`, `src/tests` | Set up testing, wrote the EmptyState test and gave outlines for the others | Filled in the ErrorMessage and Loader tests and ran them |
+
+| 27 Dec 2026 | `src/tests/taskService.test.ts` | Wrote the service layer test with a fake fetch | Added it and ran the tests and build |
+
+| 27 Dec 2026 | `src/tests/ProtectedRoute.test.tsx` | Wrote the protected route tests | Added them and ran the tests |
