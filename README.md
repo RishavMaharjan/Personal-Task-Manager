@@ -90,4 +90,8 @@ export default defineConfig([
 | 27 Dec 2026 | `src/store/authStore.ts`, `src/pages/LoginPage.tsx` | Wrote the auth store, validation and submit code; gave steps for the form           | Added the code to the files and tested the errors and login                                                       |
 | 27 Dec 2026 | `ProtectedRoute.tsx`, `App.tsx`, `Layout.tsx`       | Wrote the protected route, route changes and logout code                            | Added the code, fixed a duplicate import and missing `useNavigate` with Claude's help, tested redirect and logout |
 
-| 27 Dec 2026 | `src/pages/TaskFormPage.tsx` | Wrote the full create form, validation and submit code | Pasted it in and tested creating a task |
+| 27 Dec 2026 | `src/pages/TaskFormPage.tsx` | Wrote the full create form, validation and submit code | coded it in and tested creating a task |
+
+| 27 Dec 2026 | `src/pages/TaskDetailPage.tsx` | Added delete with confirmation and error handling | coded it in and tested Cancel and OK |
+
+| 27 Dec 2026 | `TaskFormPage.tsx`, `App.tsx`, `TaskDetailPage.tsx` | Wrote the edit mode code, edit route and Edit link | Added the code and tested editing a task |

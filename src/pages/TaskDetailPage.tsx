@@ -54,6 +54,7 @@ function TaskDetailPage() {
       <p>Priority: {task.priority}</p>
       <p>Due: {task.dueDate}</p>
       {deleteError && <p role="alert">{deleteError}</p>}
+      <Link to={`/tasks/${task.id}/edit`}>Edit</Link>{" "}
       <button type="button" onClick={handleDelete} disabled={deleting}>
         {deleting ? "Deleting..." : "Delete"}
       </button>{" "}

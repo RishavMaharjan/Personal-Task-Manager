@@ -1,16 +1,24 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { createTask } from "../services/taskService";
-import type { TaskPriority, TaskStatus } from "../types/task";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { createTask, getTaskById, updateTask } from "../services/taskService";
+import type { NewTask, TaskPriority, TaskStatus } from "../types/task";
+import Loader from "../components/Loader";
+import ErrorMessage from "../components/ErrorMessage";
 
 function TaskFormPage() {
   const navigate = useNavigate();
+  const { id } = useParams();
+  const isEdit = id !== undefined;
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<TaskStatus>("todo");
   const [priority, setPriority] = useState<TaskPriority | "">("");
   const [dueDate, setDueDate] = useState("");
+  const [originalDate, setOriginalDate] = useState("");
+  const [loading, setLoading] = useState(isEdit);
+  const [loadError, setLoadError] = useState("");
+  const [attempt, setAttempt] = useState(0);
   const [saving, setSaving] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [touched, setTouched] = useState({
@@ -19,6 +27,28 @@ function TaskFormPage() {
     priority: false,
     dueDate: false,
   });
+
+  // Edit mode: fill the form with the existing task
+  useEffect(() => {
+    if (!isEdit) return;
+    getTaskById(Number(id))
+      .then((task) => {
+        setTitle(task.title);
+        setDescription(task.description);
+        setStatus(task.status);
+        setPriority(task.priority);
+        setDueDate(task.dueDate);
+        setOriginalDate(task.dueDate);
+      })
+      .catch((err: Error) => setLoadError(err.message))
+      .finally(() => setLoading(false));
+  }, [id, isEdit, attempt]);
+
+  const retry = () => {
+    setLoading(true);
+    setLoadError("");
+    setAttempt((n) => n + 1);
+  };
 
   const today = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
 
@@ -29,9 +59,10 @@ function TaskFormPage() {
       : "";
   const descriptionError = !description.trim() ? "Description is required" : "";
   const priorityError = !priority ? "Select a priority" : "";
+  // An old task can keep its original date when edited
   const dueDateError = !dueDate
     ? "Due date is required"
-    : dueDate < today
+    : dueDate < today && dueDate !== originalDate
       ? "Due date cannot be in the past"
       : "";
 
@@ -42,16 +73,22 @@ function TaskFormPage() {
     e.preventDefault();
     if (!isValid || !priority) return;
 
+    const data: NewTask = {
+      title: title.trim(),
+      description: description.trim(),
+      status,
+      priority,
+      dueDate,
+    };
+
     setSaving(true);
     setSubmitError("");
     try {
-      await createTask({
-        title: title.trim(),
-        description: description.trim(),
-        status,
-        priority,
-        dueDate,
-      });
+      if (isEdit) {
+        await updateTask(Number(id), data);
+      } else {
+        await createTask(data);
+      }
       navigate("/tasks");
     } catch {
       setSubmitError("Could not save the task. Please try again.");
@@ -59,9 +96,12 @@ function TaskFormPage() {
     }
   };
 
+  if (loading) return <Loader />;
+  if (loadError) return <ErrorMessage message={loadError} onRetry={retry} />;
+
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <h1>New task</h1>
+      <h1>{isEdit ? "Edit task" : "New task"}</h1>
 
       <label htmlFor="title">Title</label>
       <input
@@ -112,7 +152,7 @@ function TaskFormPage() {
       <input
         id="dueDate"
         type="date"
-        min={today}
+        min={isEdit ? undefined : today}
         value={dueDate}
         onChange={(e) => setDueDate(e.target.value)}
         onBlur={() => setTouched((t) => ({ ...t, dueDate: true }))}
@@ -122,7 +162,7 @@ function TaskFormPage() {
       {submitError && <p role="alert">{submitError}</p>}
 
       <button type="submit" disabled={!isValid || saving}>
-        {saving ? "Saving..." : "Add task"}
+        {saving ? "Saving..." : isEdit ? "Save changes" : "Add task"}
       </button>
     </form>
   );
