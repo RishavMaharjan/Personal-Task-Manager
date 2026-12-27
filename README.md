@@ -95,3 +95,5 @@ export default defineConfig([
 | 27 Dec 2026 | `src/pages/TaskDetailPage.tsx` | Added delete with confirmation and error handling | coded it in and tested Cancel and OK |
 
 | 27 Dec 2026 | `TaskFormPage.tsx`, `App.tsx`, `TaskDetailPage.tsx` | Wrote the edit mode code, edit route and Edit link | Added the code and tested editing a task |
+
+| 27 Dec 2026 | `src/index.css` | Wrote the styling and responsive layout | Pasted it in, checked pages at 375px and 1280px |
