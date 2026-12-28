@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { createTask, getTaskById, updateTask } from "../services/taskService";
 import type { NewTask, TaskPriority, TaskStatus } from "../types/task";
 import Loader from "../components/Loader";
+import FieldError from "../components/FieldError";
 import ErrorMessage from "../components/ErrorMessage";
 
 function TaskFormPage() {
@@ -110,7 +111,7 @@ function TaskFormPage() {
         onChange={(e) => setTitle(e.target.value)}
         onBlur={() => setTouched((t) => ({ ...t, title: true }))}
       />
-      {touched.title && titleError && <p role="alert">{titleError}</p>}
+      {touched.title && titleError && <FieldError message={titleError} />}
 
       <label htmlFor="description">Description</label>
       <textarea
@@ -120,7 +121,7 @@ function TaskFormPage() {
         onBlur={() => setTouched((t) => ({ ...t, description: true }))}
       />
       {touched.description && descriptionError && (
-        <p role="alert">{descriptionError}</p>
+        <FieldError message={descriptionError} />
       )}
 
       <label htmlFor="status">Status</label>
@@ -146,7 +147,9 @@ function TaskFormPage() {
         <option value="medium">Medium</option>
         <option value="high">High</option>
       </select>
-      {touched.priority && priorityError && <p role="alert">{priorityError}</p>}
+      {touched.priority && priorityError && (
+        <FieldError message={priorityError} />
+      )}
 
       <label htmlFor="dueDate">Due date</label>
       <input
@@ -157,7 +160,7 @@ function TaskFormPage() {
         onChange={(e) => setDueDate(e.target.value)}
         onBlur={() => setTouched((t) => ({ ...t, dueDate: true }))}
       />
-      {touched.dueDate && dueDateError && <p role="alert">{dueDateError}</p>}
+      {touched.dueDate && dueDateError && <FieldError message={dueDateError} />}
 
       {submitError && <p role="alert">{submitError}</p>}
 
