@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { deleteTask, getTaskById } from "../services/taskService";
 import type { Task } from "../types/task";
 import Loader from "../components/Loader";
+import TaskMeta from "../components/TaskMeta";
 import ErrorMessage from "../components/ErrorMessage";
 
 function TaskDetailPage() {
@@ -50,9 +51,7 @@ function TaskDetailPage() {
     <article>
       <h1>{task.title}</h1>
       <p>{task.description}</p>
-      <p>Status: {task.status}</p>
-      <p>Priority: {task.priority}</p>
-      <p>Due: {task.dueDate}</p>
+      <TaskMeta task={task} />
       {deleteError && <p role="alert">{deleteError}</p>}
       <Link to={`/tasks/${task.id}/edit`}>Edit</Link>{" "}
       <button type="button" onClick={handleDelete} disabled={deleting}>

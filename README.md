@@ -103,3 +103,4 @@ export default defineConfig([
 | 27 Dec 2026 | `src/tests/taskService.test.ts` | Wrote the service layer test with a fake fetch | Added it and ran the tests and build |
 
 | 27 Dec 2026 | `src/tests/ProtectedRoute.test.tsx` | Wrote the protected route tests | Added them and ran the tests |
+| 28 Dec 2026 | `FieldError.tsx`, `LoginPage.tsx`, `TaskFormPage.tsx` | Gave an outline and steps for a reusable error component | Wrote `FieldError` and swapped it into both forms |
