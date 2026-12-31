@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
-import FieldError from "../components/FieldError";
+import FormField from "../components/FormField";
 
 function LoginPage() {
   const [username, setUsername] = useState("");
@@ -34,30 +34,23 @@ function LoginPage() {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <h1>Login</h1>
-
-      <label htmlFor="username">Username</label>
-      <input
+      <FormField
         id="username"
+        label="Username"
         value={username}
-        onChange={(e) => setUsername(e.target.value)}
+        error={touched.username ? usernameError : ""}
+        onChange={setUsername}
         onBlur={() => setTouched((t) => ({ ...t, username: true }))}
       />
-      {touched.username && usernameError && (
-        <FieldError message={usernameError} />
-      )}
-
-      <label htmlFor="password">Password</label>
-      <input
+      <FormField
         id="password"
+        label="Password"
         type="password"
         value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        error={touched.password ? passwordError : ""}
+        onChange={setPassword}
         onBlur={() => setTouched((t) => ({ ...t, password: true }))}
       />
-      {touched.password && passwordError && (
-        <FieldError message={passwordError} />
-      )}
 
       <button type="submit" disabled={!isValid}>
         Log in

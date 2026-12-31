@@ -5,6 +5,7 @@ import type { NewTask, TaskPriority, TaskStatus } from "../types/task";
 import Loader from "../components/Loader";
 import FieldError from "../components/FieldError";
 import ErrorMessage from "../components/ErrorMessage";
+import FormField from "../components/FormField";
 
 function TaskFormPage() {
   const navigate = useNavigate();
@@ -104,11 +105,12 @@ function TaskFormPage() {
     <form onSubmit={handleSubmit} noValidate>
       <h1>{isEdit ? "Edit task" : "New task"}</h1>
 
-      <label htmlFor="title">Title</label>
-      <input
+      <FormField
         id="title"
+        label="Title"
         value={title}
-        onChange={(e) => setTitle(e.target.value)}
+        error={touched.title ? titleError : ""}
+        onChange={setTitle}
         onBlur={() => setTouched((t) => ({ ...t, title: true }))}
       />
       {touched.title && titleError && <FieldError message={titleError} />}
@@ -151,13 +153,14 @@ function TaskFormPage() {
         <FieldError message={priorityError} />
       )}
 
-      <label htmlFor="dueDate">Due date</label>
-      <input
+      <FormField
         id="dueDate"
+        label="Due date"
         type="date"
         min={isEdit ? undefined : today}
         value={dueDate}
-        onChange={(e) => setDueDate(e.target.value)}
+        error={touched.dueDate ? dueDateError : ""}
+        onChange={setDueDate}
         onBlur={() => setTouched((t) => ({ ...t, dueDate: true }))}
       />
       {touched.dueDate && dueDateError && <FieldError message={dueDateError} />}
