@@ -104,3 +104,5 @@ export default defineConfig([
 
 | 27 Dec 2026 | `src/tests/ProtectedRoute.test.tsx` | Wrote the protected route tests | Added them and ran the tests |
 | 28 Dec 2026 | `FieldError.tsx`, `LoginPage.tsx`, `TaskFormPage.tsx` | Gave an outline and steps for a reusable error component | Wrote `FieldError` and swapped it into both forms |
+
+| 31 Dec 2026 | `src/pages/NotFoundPage.tsx` | Suggested reusing EmptyState and showed the change | Made the change and checked the page |
