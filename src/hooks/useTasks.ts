@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Task } from '../types/task';
 import { getTasks } from '../services/taskService';
 
@@ -6,22 +6,20 @@ export function useTasks() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      setTasks(await getTasks());
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    getTasks()
+      .then(setTasks)
+      .catch((err: Error) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, [attempt]);
 
-  return { tasks, setTasks, loading, error, reload: load };
+  const reload = () => {
+    setLoading(true);
+    setError(null);
+    setAttempt((n) => n + 1);
+  };
+
+  return { tasks, loading, error, reload };
 }
