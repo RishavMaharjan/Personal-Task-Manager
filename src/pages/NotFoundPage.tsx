@@ -1,5 +1,11 @@
-function LoginPage() {
-  return <h1>Login</h1>;
-}
+import { Link } from "react-router-dom";
 
-export default LoginPage;
+export default function NotFoundPage() {
+  return (
+    <section>
+      <h1>Page not found</h1>
+      <p>The page you are looking for does not exist.</p>
+      <Link to="/tasks">Back to tasks</Link>
+    </section>
+  );
+}
